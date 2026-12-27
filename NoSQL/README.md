@@ -441,9 +441,3 @@ We did not take the *purely simple* fully normalized approach (which would force
 
 ---
 
-## AI Usage
-
-- **AI tools used:** Antigravity (AI coding/writing assistant).
-- **What it was used for:** Drafting the structured report outline, generating SVG source code for the conceptual ERD and MongoDB CRD diagrams, formatting the sample Extended JSON documents, validating JSON cross-references and totals with Python, and compiling the PDF.
-- **What I reviewed / changed:** *[Student note: before submitting, review every estimate, rename the PDF to `A3_LastName_FirstName_Group.pdf`, replace `[LastName FirstName]` / `[Group]` / GitHub URL on the title page, and describe any edits you made to the numbers, schema fields, or diagrams so this section accurately reflects your own contribution.]*
-# Assignment-3-AITU-NoSQL
