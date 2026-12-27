@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#334155"/>
+    </marker>
+    <style>
+      .title { font: 700 20px 'DejaVu Sans', Arial, sans-serif; fill: #1e293b; }
+      .subtitle { font: 400 12.5px 'DejaVu Sans', Arial, sans-serif; fill: #64748b; }
+      .col { fill: #ffffff; stroke: #334155; stroke-width: 1.8; rx: 8; }
+      .hdr-blue { fill: #1d4ed8; }
+      .hdr-amber { fill: #b45309; }
+      .hdr-purple { fill: #6d28d9; }
+      .hdr-slate { fill: #334155; }
+      .hdr-text { font: 700 14px 'DejaVu Sans', Arial, sans-serif; fill: #ffffff; }
+      .field { font: 400 11.8px 'DejaVu Sans Mono', monospace; fill: #1e293b; }
+      .field-b { font: 700 11.8px 'DejaVu Sans Mono', monospace; fill: #0f172a; }
+      .emb-box { fill: #ecfeff; stroke: #0f766e; stroke-width: 1.4; stroke-dasharray: 4 3; rx: 5; }
+      .emb-title { font: 700 11px 'DejaVu Sans', Arial, sans-serif; fill: #0f766e; }
+      .pat-box { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; rx: 4; }
+      .pat-text { font: 700 10.5px 'DejaVu Sans', Arial, sans-serif; fill: #92400e; }
+      .ref-line { stroke: #334155; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .ref-label { font: 700 11px 'DejaVu Sans', Arial, sans-serif; fill: #1e293b; }
+      .note-bg { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; rx: 4; }
+      .note { font: 400 11px 'DejaVu Sans', Arial, sans-serif; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="640" fill="#f8fafc"/>
+  <text x="36" y="40" class="title">Collection Relationship Diagram (CRD) — MongoDB Design (4 Collections)</text>
+  <text x="36" y="60" class="subtitle">Embed what is read together &amp; bounded · Reference what grows unbounded or updates independently · Arrows point to referenced collection</text>
+
+  <!-- Reference arrows from orders -->
+  <!-- orders -> restaurants -->
+  <path d="M 380 265 L 330 265" class="ref-line"/>
+  <rect x="333" y="236" width="44" height="20" class="note-bg"/>
+  <text x="355" y="250" text-anchor="middle" class="ref-label">N:1</text>
+
+  <!-- orders -> customers -->
+  <path d="M 730 205 L 786 205" class="ref-line"/>
+  <rect x="736" y="177" width="44" height="20" class="note-bg"/>
+  <text x="758" y="191" text-anchor="middle" class="ref-label">N:1</text>
+
+  <!-- orders -> couriers -->
+  <path d="M 730 430 L 786 430" class="ref-line"/>
+  <rect x="734" y="402" width="48" height="20" class="note-bg"/>
+  <text x="758" y="416" text-anchor="middle" class="ref-label">N:0..1</text>
+
+  <!-- Collection: restaurants -->
+  <rect x="36" y="95" width="294" height="405" class="col"/>
+  <path d="M 36 103 a 8 8 0 0 1 8 -8 h 278 a 8 8 0 0 1 8 8 v 30 h -294 z" class="hdr-blue"/>
+  <text x="183" y="121" text-anchor="middle" class="hdr-text">restaurants  (~200 docs / yr)</text>
+  <text x="52" y="156" class="field-b">_id: ObjectId</text>
+  <text x="52" y="176" class="field">name, cuisineType, phone</text>
+  <text x="52" y="196" class="field">isOpen: Boolean</text>
+  <text x="52" y="216" class="field">address: { street, city, location }</text>
+  <text x="52" y="236" class="field">workingHours: { open, close }</text>
+  <text x="52" y="256" class="field-b">ratingAvg, ratingCount</text>
+  <rect x="52" y="264" width="128" height="20" class="pat-box"/>
+  <text x="116" y="278" text-anchor="middle" class="pat-text">Computed Pattern</text>
+
+  <!-- Embedded menuItems -->
+  <rect x="50" y="298" width="266" height="145" class="emb-box"/>
+  <text x="62" y="317" class="emb-title">EMBEDDED ARRAY: menuItems[] (20–60)</text>
+  <text x="62" y="337" class="field">itemId: ObjectId</text>
+  <text x="62" y="355" class="field">name: String</text>
+  <text x="62" y="373" class="field">category, description</text>
+  <text x="62" y="391" class="field">priceKzt: Int32</text>
+  <text x="62" y="409" class="field">isAvailable: Boolean</text>
+  <text x="62" y="427" class="field">prepTimeMin: Int32</text>
+  <text x="52" y="466" class="note">Cap: max 300 items (~120 KB)</text>
+  <text x="52" y="483" class="note">Serves Op #2 (80 reads/s) in 1 query</text>
+
+  <!-- Collection: orders -->
+  <rect x="380" y="95" width="350" height="450" class="col"/>
+  <path d="M 380 103 a 8 8 0 0 1 8 -8 h 334 a 8 8 0 0 1 8 8 v 30 h -350 z" class="hdr-amber"/>
+  <text x="555" y="121" text-anchor="middle" class="hdr-text">orders  (~450,000 docs / yr)</text>
+  <text x="396" y="156" class="field-b">_id: ObjectId</text>
+  <text x="396" y="176" class="field">restaurant: { _id, name, phone }</text>
+  <text x="396" y="196" class="field">customer:   { _id, name, phone }</text>
+  <text x="396" y="216" class="field">courier:    { _id, name, phone } | null</text>
+  <rect x="396" y="224" width="186" height="20" class="pat-box"/>
+  <text x="489" y="238" text-anchor="middle" class="pat-text">Extended Reference Pattern</text>
+
+  <text x="396" y="266" class="field">status: String (enum, 6 states)</text>
+  <text x="396" y="286" class="field">deliveryAddress: { street, apt, location }</text>
+  <text x="396" y="306" class="field-b">subtotalKzt, deliveryFeeKzt, totalKzt</text>
+  <rect x="396" y="314" width="128" height="20" class="pat-box"/>
+  <text x="460" y="328" text-anchor="middle" class="pat-text">Computed Pattern</text>
+
+  <!-- Embedded items snapshot -->
+  <rect x="394" y="346" width="322" height="86" class="emb-box"/>
+  <text x="406" y="365" class="emb-title">EMBEDDED SNAPSHOT: items[] (1–15, cap 50)</text>
+  <text x="406" y="384" class="field">{ itemId, name, unitPriceKzt,</text>
+  <text x="406" y="401" class="field">  quantity, lineTotalKzt }</text>
+  <text x="406" y="420" class="note">Price frozen at checkout — immune to menu edits</text>
+
+  <!-- Embedded statusHistory -->
+  <rect x="394" y="444" width="322" height="58" class="emb-box"/>
+  <text x="406" y="463" class="emb-title">EMBEDDED ARRAY: statusHistory[] (max 6)</text>
+  <text x="406" y="482" class="field">{ status: String, at: Date }</text>
+
+  <text x="396" y="524" class="note">placedAt: Date · Serves Op #1 (120/s) in 1 query</text>
+
+  <!-- Collection: customers -->
+  <rect x="786" y="95" width="278" height="232" class="col"/>
+  <path d="M 786 103 a 8 8 0 0 1 8 -8 h 262 a 8 8 0 0 1 8 8 v 30 h -278 z" class="hdr-purple"/>
+  <text x="925" y="121" text-anchor="middle" class="hdr-text">customers  (~25,000 docs / yr)</text>
+  <text x="802" y="156" class="field-b">_id: ObjectId</text>
+  <text x="802" y="176" class="field">fullName, email, phone</text>
+  <text x="802" y="196" class="field">createdAt: Date</text>
+  <rect x="800" y="210" width="250" height="72" class="emb-box"/>
+  <text x="812" y="229" class="emb-title">EMBEDDED: addresses[] (1–5, cap 10)</text>
+  <text x="812" y="248" class="field">{ label, street, city, apt,</text>
+  <text x="812" y="265" class="field">  location: GeoJSON Point }</text>
+  <text x="802" y="305" class="note">No orders[] array (unbounded growth)</text>
+
+  <!-- Collection: couriers -->
+  <rect x="786" y="358" width="278" height="187" class="col"/>
+  <path d="M 786 366 a 8 8 0 0 1 8 -8 h 262 a 8 8 0 0 1 8 8 v 30 h -278 z" class="hdr-slate"/>
+  <text x="925" y="384" text-anchor="middle" class="hdr-text">couriers  (~350 docs / yr)</text>
+  <text x="802" y="418" class="field-b">_id: ObjectId</text>
+  <text x="802" y="438" class="field">fullName, phone, vehicleType</text>
+  <text x="802" y="458" class="field">status: offline | available | busy</text>
+  <text x="802" y="478" class="field">currentLocation: GeoJSON Point</text>
+  <text x="802" y="498" class="field">activeOrderId: ObjectId | null</text>
+  <text x="802" y="518" class="field">ratingAvg, ratingCount, updatedAt</text>
+  <text x="802" y="535" class="note">Separate: GPS updated every ~10 s (Op #3)</text>
+
+  <!-- Legend -->
+  <rect x="36" y="566" width="1028" height="50" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <rect x="52" y="582" width="18" height="18" class="emb-box"/>
+  <text x="78" y="596" class="note">Dashed teal box = Embedded document / bounded array</text>
+  <rect x="405" y="582" width="18" height="18" class="pat-box"/>
+  <text x="431" y="596" class="note">Amber badge = MongoDB design pattern applied</text>
+  <line x1="720" y1="591" x2="762" y2="591" class="ref-line"/>
+  <text x="772" y="596" class="note">Reference arrow (from referencing → referenced)</text>
+</svg>

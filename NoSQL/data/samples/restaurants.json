@@ -1,0 +1,50 @@
+{
+  "_id": { "$oid": "676d1a100000000000000001" },
+  "name": "Qaimaq Kitchen",
+  "cuisineType": "Kazakh",
+  "phone": "+7-7172-554-120",
+  "isOpen": true,
+  "address": {
+    "street": "Mangilik El Ave 55/11",
+    "city": "Astana",
+    "location": {
+      "type": "Point",
+      "coordinates": [71.4184, 51.0906]
+    }
+  },
+  "workingHours": {
+    "open": "09:00",
+    "close": "23:00"
+  },
+  "ratingAvg": 4.7,
+  "ratingCount": 318,
+  "menuItems": [
+    {
+      "itemId": { "$oid": "676d1a100000000000000101" },
+      "name": "Classic Beshbarmak",
+      "category": "Main Course",
+      "description": "Slow-cooked horse meat and beef served over wide homemade noodles with onion broth.",
+      "priceKzt": 4800,
+      "isAvailable": true,
+      "prepTimeMin": 25
+    },
+    {
+      "itemId": { "$oid": "676d1a100000000000000102" },
+      "name": "Baursak Basket (8 pcs)",
+      "category": "Appetizer",
+      "description": "Warm puffy fried dough served with homemade qaimaq cream.",
+      "priceKzt": 1400,
+      "isAvailable": true,
+      "prepTimeMin": 10
+    },
+    {
+      "itemId": { "$oid": "676d1a100000000000000103" },
+      "name": "Tashkent Tea with Lemon",
+      "category": "Drinks",
+      "description": "Green and black tea blend infused with mint, lemon, and navat sugar.",
+      "priceKzt": 1200,
+      "isAvailable": true,
+      "prepTimeMin": 5
+    }
+  ]
+}

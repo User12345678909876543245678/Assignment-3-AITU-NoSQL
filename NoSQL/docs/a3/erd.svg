@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+  <defs>
+    <style>
+      .title { font: 700 20px 'DejaVu Sans', Arial, sans-serif; fill: #1e293b; }
+      .subtitle { font: 400 12.5px 'DejaVu Sans', Arial, sans-serif; fill: #64748b; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 1.8; rx: 8; }
+      .hdr-blue { fill: #1d4ed8; }
+      .hdr-teal { fill: #0f766e; }
+      .hdr-amber { fill: #b45309; }
+      .hdr-purple { fill: #6d28d9; }
+      .hdr-slate { fill: #334155; }
+      .hdr-text { font: 700 14px 'DejaVu Sans', Arial, sans-serif; fill: #ffffff; }
+      .attr { font: 400 12px 'DejaVu Sans Mono', monospace; fill: #1e293b; }
+      .pk { font: 700 12px 'DejaVu Sans Mono', monospace; fill: #0f172a; }
+      .line { stroke: #475569; stroke-width: 2; fill: none; }
+      .rel-bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; rx: 4; }
+      .rel-text { font: 600 11px 'DejaVu Sans', Arial, sans-serif; fill: #0f172a; }
+      .card { font: 700 11px 'DejaVu Sans', Arial, sans-serif; fill: #1d4ed8; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="620" fill="#f8fafc"/>
+  <text x="36" y="40" class="title">Conceptual Entity–Relationship Diagram (ERD) — Food Delivery Platform</text>
+  <text x="36" y="60" class="subtitle">Domain-independent model · 5 core entities · Cardinality includes expected counts</text>
+
+  <!-- Lines first (behind boxes/labels) -->
+  <!-- Restaurant 1 to N MenuItem -->
+  <line x1="276" y1="185" x2="430" y2="185" class="line"/>
+  <text x="290" y="176" class="card">1</text>
+  <text x="380" y="176" class="card">20–60</text>
+  <rect x="315" y="194" width="76" height="22" class="rel-bg"/>
+  <text x="353" y="209" text-anchor="middle" class="rel-text">offers</text>
+
+  <!-- Restaurant 1 to N Order -->
+  <path d="M 156 290 L 156 410 L 430 410" class="line"/>
+  <text x="166" y="310" class="card">1</text>
+  <text x="305" y="402" class="card">100s–1,000s / yr</text>
+  <rect x="190" y="418" width="90" height="22" class="rel-bg"/>
+  <text x="235" y="433" text-anchor="middle" class="rel-text">receives</text>
+
+  <!-- Order N to M MenuItem -->
+  <line x1="550" y1="320" x2="550" y2="275" class="line"/>
+  <text x="560" y="312" class="card">0–1,000s</text>
+  <text x="560" y="290" class="card">1–15 items</text>
+  <rect x="470" y="286" width="70" height="22" class="rel-bg"/>
+  <text x="505" y="301" text-anchor="middle" class="rel-text">contains</text>
+
+  <!-- Customer 1 to N Order -->
+  <path d="M 944 265 L 944 410 L 670 410" class="line"/>
+  <text x="954" y="285" class="card">1</text>
+  <text x="688" y="402" class="card">0–100+ / yr</text>
+  <rect x="780" y="418" width="84" height="22" class="rel-bg"/>
+  <text x="822" y="433" text-anchor="middle" class="rel-text">places</text>
+
+  <!-- Courier 1 to N Order -->
+  <line x1="550" y1="505" x2="550" y2="480" class="line"/>
+  <path d="M 670 535 L 980 535 L 980 480" fill="none" stroke="none"/>
+  <rect x="496" y="482" width="108" height="20" class="rel-bg"/>
+  <text x="550" y="496" text-anchor="middle" class="rel-text">delivers (0..1 : N)</text>
+  <text x="418" y="497" text-anchor="end" class="card">0..1 courier</text>
+  <text x="682" y="520" class="card">0–1,000s orders / yr</text>
+
+  <!-- Entity: Restaurant -->
+  <rect x="36" y="95" width="240" height="195" class="box"/>
+  <path d="M 36 103 a 8 8 0 0 1 8 -8 h 224 a 8 8 0 0 1 8 8 v 28 h -240 z" class="hdr-blue"/>
+  <text x="156" y="118" text-anchor="middle" class="hdr-text">RESTAURANT</text>
+  <text x="50" y="152" class="pk">PK restaurant_id</text>
+  <text x="50" y="172" class="attr">name</text>
+  <text x="50" y="192" class="attr">cuisine_type</text>
+  <text x="50" y="212" class="attr">phone</text>
+  <text x="50" y="232" class="attr">address (street, lat, lon)</text>
+  <text x="50" y="252" class="attr">working_hours</text>
+  <text x="50" y="272" class="attr">is_open, rating</text>
+
+  <!-- Entity: MenuItem -->
+  <rect x="430" y="95" width="240" height="180" class="box"/>
+  <path d="M 430 103 a 8 8 0 0 1 8 -8 h 224 a 8 8 0 0 1 8 8 v 28 h -240 z" class="hdr-teal"/>
+  <text x="550" y="118" text-anchor="middle" class="hdr-text">MENU_ITEM</text>
+  <text x="444" y="152" class="pk">PK item_id</text>
+  <text x="444" y="172" class="attr">FK restaurant_id</text>
+  <text x="444" y="192" class="attr">name, category</text>
+  <text x="444" y="212" class="attr">description</text>
+  <text x="444" y="232" class="attr">price_kzt</text>
+  <text x="444" y="252" class="attr">is_available, prep_time</text>
+
+  <!-- Entity: Customer -->
+  <rect x="824" y="95" width="240" height="170" class="box"/>
+  <path d="M 824 103 a 8 8 0 0 1 8 -8 h 224 a 8 8 0 0 1 8 8 v 28 h -240 z" class="hdr-purple"/>
+  <text x="944" y="118" text-anchor="middle" class="hdr-text">CUSTOMER</text>
+  <text x="838" y="152" class="pk">PK customer_id</text>
+  <text x="838" y="172" class="attr">full_name</text>
+  <text x="838" y="192" class="attr">email</text>
+  <text x="838" y="212" class="attr">phone</text>
+  <text x="838" y="232" class="attr">saved_addresses (1–5)</text>
+  <text x="838" y="252" class="attr">created_at</text>
+
+  <!-- Entity: Order -->
+  <rect x="430" y="320" width="240" height="160" class="box"/>
+  <path d="M 430 328 a 8 8 0 0 1 8 -8 h 224 a 8 8 0 0 1 8 8 v 28 h -240 z" class="hdr-amber"/>
+  <text x="550" y="343" text-anchor="middle" class="hdr-text">ORDER</text>
+  <text x="444" y="376" class="pk">PK order_id</text>
+  <text x="444" y="396" class="attr">FK customer_id, restaurant_id</text>
+  <text x="444" y="416" class="attr">FK courier_id (nullable)</text>
+  <text x="444" y="436" class="attr">status, delivery_address</text>
+  <text x="444" y="456" class="attr">subtotal, fee, total_kzt</text>
+  <text x="444" y="472" class="attr">placed_at</text>
+
+  <!-- Entity: Courier -->
+  <rect x="430" y="505" width="240" height="92" class="box"/>
+  <path d="M 430 513 a 8 8 0 0 1 8 -8 h 224 a 8 8 0 0 1 8 8 v 24 h -240 z" class="hdr-slate"/>
+  <text x="550" y="526" text-anchor="middle" class="hdr-text">COURIER</text>
+  <text x="444" y="556" class="pk">PK courier_id</text>
+  <text x="444" y="573" class="attr">full_name, phone, vehicle</text>
+  <text x="444" y="589" class="attr">status, current_location</text>
+
+  <!-- Legend -->
+  <rect x="36" y="520" width="368" height="76" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="50" y="542" class="rel-text">Notation</text>
+  <text x="50" y="560" class="subtitle">PK = Primary Key · FK = Foreign Key (domain link)</text>
+  <text x="50" y="578" class="subtitle">Blue labels = cardinality + expected counts</text>
+</svg>

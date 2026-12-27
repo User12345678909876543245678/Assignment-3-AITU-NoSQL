@@ -1,0 +1,55 @@
+{
+  "_id": { "$oid": "676d1a400000000000000001" },
+  "restaurant": {
+    "_id": { "$oid": "676d1a100000000000000001" },
+    "name": "Qaimaq Kitchen",
+    "phone": "+7-7172-554-120"
+  },
+  "customer": {
+    "_id": { "$oid": "676d1a200000000000000001" },
+    "name": "Aruzhan Serikova",
+    "phone": "+7-701-842-1930"
+  },
+  "courier": {
+    "_id": { "$oid": "676d1a300000000000000001" },
+    "name": "Daniyar Tolegenov",
+    "phone": "+7-705-319-4482"
+  },
+  "status": "picked_up",
+  "deliveryAddress": {
+    "label": "Home",
+    "street": "Kabanbay Batyr Ave 42",
+    "city": "Astana",
+    "apt": "Apt 68",
+    "location": {
+      "type": "Point",
+      "coordinates": [71.4092, 51.0958]
+    }
+  },
+  "items": [
+    {
+      "itemId": { "$oid": "676d1a100000000000000101" },
+      "name": "Classic Beshbarmak",
+      "unitPriceKzt": 4800,
+      "quantity": 1,
+      "lineTotalKzt": 4800
+    },
+    {
+      "itemId": { "$oid": "676d1a100000000000000102" },
+      "name": "Baursak Basket (8 pcs)",
+      "unitPriceKzt": 1400,
+      "quantity": 2,
+      "lineTotalKzt": 2800
+    }
+  ],
+  "subtotalKzt": 7600,
+  "deliveryFeeKzt": 700,
+  "totalKzt": 8300,
+  "statusHistory": [
+    { "status": "placed", "at": { "$date": "2026-12-26T12:01:10Z" } },
+    { "status": "confirmed", "at": { "$date": "2026-12-26T12:02:05Z" } },
+    { "status": "preparing", "at": { "$date": "2026-12-26T12:03:40Z" } },
+    { "status": "picked_up", "at": { "$date": "2026-12-26T12:14:20Z" } }
+  ],
+  "placedAt": { "$date": "2026-12-26T12:01:10Z" }
+}

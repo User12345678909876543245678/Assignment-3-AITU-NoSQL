@@ -1,0 +1,29 @@
+{
+  "_id": { "$oid": "676d1a200000000000000001" },
+  "fullName": "Aruzhan Serikova",
+  "email": "aruzhan.serikova@example.kz",
+  "phone": "+7-701-842-1930",
+  "createdAt": { "$date": "2026-09-14T11:20:00Z" },
+  "addresses": [
+    {
+      "label": "Home",
+      "street": "Kabanbay Batyr Ave 42",
+      "city": "Astana",
+      "apt": "Apt 68",
+      "location": {
+        "type": "Point",
+        "coordinates": [71.4092, 51.0958]
+      }
+    },
+    {
+      "label": "Campus",
+      "street": "Mangilik El Ave C1",
+      "city": "Astana",
+      "apt": "Block C1.2",
+      "location": {
+        "type": "Point",
+        "coordinates": [71.4178, 51.0908]
+      }
+    }
+  ]
+}
